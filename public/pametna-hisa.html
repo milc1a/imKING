@@ -46,8 +46,28 @@ header:not(.over) #season[aria-pressed="true"]{background:var(--ink)!important;c
 @keyframes vwU{0%{opacity:1;transform:translateY(-2px)}100%{opacity:.7;transform:none}}.vw.vwu b{animation:vwU .9s ease-out}
 @media (max-width:640px){.vw{display:flex;margin:6px 0 0}}
 .seotxt{padding:48px 0 8px}.seotxt h2{font-size:clamp(17px,2vw,22px);margin:0 0 12px}.seotxt p{max-width:78ch;margin:0 0 10px;font-size:14px;line-height:1.65;color:var(--muted)}
+html.pre body{opacity:0}
+body{transition:opacity .9s linear}
 </style></head><body>
-<script>document.documentElement.setAttribute('data-theme','dark')</script>
+<script>
+/* privzeti režim določen pred prvim izrisom (brez utripanja): dan/noč po sončnem vzhodu/zahodu v Gornji Radgoni, zima Dec–Feb */
+(function(){
+  var r=document.documentElement, day=false, mo=0;
+  try{
+    var d=new Date(), N=Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5), rad=Math.PI/180, g=2*Math.PI/365*(N-1), lat=46.675*rad, lng=15.993;
+    var eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+    var dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+    var c=Math.cos(90.833*rad)/(Math.cos(lat)*Math.cos(dc))-Math.tan(lat)*Math.tan(dc);
+    if(c<-1) day=true; else if(c<=1){ var ha=Math.acos(c)/rad, rise=720-4*(lng+ha)-eq, set=720-4*(lng-ha)-eq, now=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60; day=now>=rise&&now<set; }
+    mo=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Ljubljana',month:'numeric'}).format(d);
+  }catch(e){}
+  r.setAttribute('data-theme',day?'light':'dark');
+  if(mo===12||(mo>=1&&mo<=2)) r.setAttribute('data-season','winter');
+  r.className+=' pre';
+  /* varovalka: če se nalaganje zatakne, stran vseeno prikažemo */
+  setTimeout(function(){ r.className=r.className.replace(/\bpre\b/,''); },3500);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700&display=swap">
@@ -1122,7 +1142,7 @@ details p{padding-bottom:22px}
   var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* theme toggle */
-  root.setAttribute('data-theme','dark'); /* začetek v nočnem prizoru; nato se po realnem času (sončni vzhod/zahod) po potrebi preklopi na dan */
+  if(!root.getAttribute('data-theme')) root.setAttribute('data-theme','dark'); /* privzeto določi skripta v glavi */
   function current(){var t=root.getAttribute('data-theme'); if(t) return t; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
   /* blinds: lift the shutters when switching to light; lower them (and tilt the slats open) when switching to dark */
   var blinds=document.getElementById('blinds'), blindTimer, gdTimer, slatRaf;
@@ -1246,6 +1266,12 @@ details p{padding-bottom:22px}
     window.dispatchEvent(new Event('resize'));
     slideBtns();
   });
+  /* začetek v dnevnem prizoru: senčila so takoj gor, brez animacije */
+  if(root.getAttribute('data-theme')==='light' && blinds){
+    raiseBlinds(); cancelAnimationFrame(bAnim); cancelAnimationFrame(slatRaf);
+    bw.forEach(function(w){ w.p=1; }); setH(HC); bw.forEach(layout);
+    window.dispatchEvent(new Event('resize'));
+  }
 
   /* night: click a window/blind to switch the interior lights on/off */
   (function(){
@@ -1753,9 +1779,10 @@ details p{padding-bottom:22px}
   if(!btn||!cv||!hero) return;
   var imgs=Array.prototype.slice.call(document.querySelectorAll('.scene img.day-only, .scene img.night-only')).filter(function(i){return !i.classList.contains('bandfill');});
   imgs.forEach(function(i){ i.setAttribute('data-sum',i.getAttribute('src')); i.setAttribute('data-win',i.classList.contains('night-only')?'img/winter-night.webp':'img/winter-day.webp'); });
-  function apply(w){
+  function apply(w,now){
     root.setAttribute('data-season',w?'winter':'summer'); btn.setAttribute('aria-pressed',w?'true':'false');
     imgs.forEach(function(i){ var u=i.getAttribute(w?'data-win':'data-sum'); if(i.getAttribute('src')===u) return;
+      if(now){ i.setAttribute('src',u); return; }
       var t=new Image(); t.onload=function(){ i.setAttribute('src',u); }; t.src=u; });
     if(w) startSnow(); else stopSnow();
   }
@@ -1783,22 +1810,14 @@ details p{padding-bottom:22px}
   var saved=null; /* izbira se ne shranjuje: ob vsakem obisku velja privzeto po realnem času */
   /* privzeto glede na realni čas: Dec–Feb zima, sicer poletje (ročna izbira velja samo do osvežitve strani) */
   var mo=0; try{ mo=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Ljubljana',month:'numeric'}).format(new Date()); }catch(e){ mo=new Date().getMonth()+1; }
-  if(saved==='winter'||(saved!=='summer'&&(mo===12||mo<=2))) apply(true);
+  if(root.getAttribute('data-season')==='winter') apply(true,true);
 })();
 </script>
 <script>
+/* stran se prikaže šele, ko je naložena (linearen fade-in, brez utripanja) */
 (function(){
-  /* privzeto dan/noč glede na dejanski sončni vzhod in zahod v Gornji Radgoni */
-  function isDay(){
-    var d=new Date(), N=Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5), rad=Math.PI/180;
-    var g=2*Math.PI/365*(N-1), lat=46.675*rad, lng=15.993;
-    var eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
-    var dc=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
-    var c=Math.cos(90.833*rad)/(Math.cos(lat)*Math.cos(dc))-Math.tan(lat)*Math.tan(dc); if(c>1) return false; if(c<-1) return true;
-    var ha=Math.acos(c)/rad, rise=720-4*(lng+ha)-eq, set=720-4*(lng-ha)-eq, now=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;
-    return now>=rise&&now<set; }
-  var th=document.getElementById('theme'); if(!th) return;
-  if(isDay()&&document.documentElement.getAttribute('data-theme')==='dark') th.click();
+  var r=document.documentElement; function show(){ r.className=r.className.replace(/\bpre\b/,''); }
+  if(document.readyState==='complete') requestAnimationFrame(show); else window.addEventListener('load',function(){ requestAnimationFrame(show); });
 })();
 </script>
 <script>
