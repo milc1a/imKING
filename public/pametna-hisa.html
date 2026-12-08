@@ -1576,7 +1576,7 @@ details p{padding-bottom:22px}
   var LX=983, LY=995, LW=38, LH=108;                                          /* krilo vrat: x, y, širina, višina */
   var HOR=1158;                                                               /* horizont: oddaljene točke se mu približujejo */
   var cv=document.createElement('canvas'); cv.width=RW*K; cv.height=RH*K; var g=cv.getContext('2d');
-  var src=document.createElement('canvas'), sg=src.getContext('2d');
+  var src=document.createElement('canvas'), sg=src.getContext('2d'); var lay=document.createElement('canvas'), lg=lay.getContext('2d');
   var theta=0, target=0, anim=null, MAXA=84*Math.PI/180;
   function dark(){ var t=root.getAttribute('data-theme'); if(t) return t==='dark'; return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches; }
   function srcImg(){ return document.querySelector(dark()?'.scene img.night-only':'.scene img.day-only'); }
@@ -1608,6 +1608,7 @@ details p{padding-bottom:22px}
     var c=Math.cos(theta), sn=Math.sin(theta), N=src.width, kp=0.22;
     var lx=(LX-RX)*K, ly0=(LY-RY)*K, lh=LH*K, hor=(HOR-RY)*K;
     var hx=lx+N;                                       /* tečaj je na desnem robu krila */
+    lay.width=cv.width; lay.height=cv.height; lg.clearRect(0,0,lay.width,lay.height); /* krilo na svojem sloju, da senca ne zaide na okvir in steno */
     for(var i=0;i<N;i++){
       var u=(N-i)/N, z=u*sn;                           /* u = oddaljenost od tečaja, z = globina točke */
       var fx=1/(1+kp*z*.5);
@@ -1615,13 +1616,13 @@ details p{padding-bottom:22px}
       var pf=1/(1+kp*z);                               /* navpično pomanjšanje glede na globino */
       var top=hor-(hor-ly0)*pf, bot=hor-(hor-(ly0+lh))*pf;
       var wpx=Math.max(1,N*c*fx/N);
-      g.drawImage(src,i,0,1,src.height,dx,top,wpx+.6,bot-top);
+      lg.drawImage(src,i,0,1,src.height,dx,top,wpx+.6,bot-top);
     }
     /* senčenje krila, ko se obrača stran od svetlobe */
-    g.globalCompositeOperation='source-atop';
-    var sh=.5*sn; if(sh>0){ g.fillStyle='rgba(0,0,0,'+sh.toFixed(3)+')';
-      var xe=hx-N*c*(1/(1+kp*sn*.5)); g.save(); g.beginPath(); g.rect(xe-1,0,hx-xe+2,cv.height); g.clip(); g.fillRect(0,0,cv.width,cv.height); g.restore(); }
-    g.globalCompositeOperation='source-over';
+    lg.globalCompositeOperation='source-atop';
+    var sh=.5*sn; if(sh>0){ lg.fillStyle='rgba(0,0,0,'+sh.toFixed(3)+')';
+      var xe=hx-N*c*(1/(1+kp*sn*.5)); lg.save(); lg.beginPath(); lg.rect(xe-1,0,hx-xe+2,cv.height); lg.clip(); lg.fillRect(0,0,cv.width,cv.height); lg.restore(); }
+    lg.globalCompositeOperation='source-over'; g.drawImage(lay,0,0);
     im.setAttribute('href',cv.toDataURL('image/png'));
   }
   function show(v){ im.style.opacity=v?'1':'0'; }
