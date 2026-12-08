@@ -40,6 +40,10 @@ header:not(.over) #season[aria-pressed="true"]{background:var(--ink)!important;c
 .hw-ic .dr{animation:wFall 1s linear infinite}.hw-ic .fl{animation:wFlake 2.6s linear infinite}.hw-ic .bolt{animation:wBolt 3.4s linear infinite}.hw-ic .fg{animation:wFog 6s ease-in-out infinite}.hw-ic .st{animation:wTw 2.4s ease-in-out infinite}
 @media (max-width:1000px){.hw{display:contents}.hw-clock{position:absolute;z-index:3;right:8px;top:60px;width:58px}.hw-w{position:absolute;z-index:3;left:8px;top:60px;width:auto;display:flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:16px;text-align:left}.hw-ic{width:34px;height:24px;max-height:none;flex:none}.hw-t{margin:0;align-items:flex-start}.hw-t b{font-size:13px}.hw-t span,.hw-p,.hw-d{display:none}}
 @media (prefers-reduced-motion:reduce){.hw-ic *{animation:none!important}}
+.vw{display:inline-flex;align-items:center;gap:6px;margin-left:14px;font-size:12px;letter-spacing:.02em;opacity:.7;font-variant-numeric:tabular-nums}.vw b{font-weight:600}.vw em{font-style:normal;opacity:.8}
+.vw i{width:6px;height:6px;border-radius:50%;background:#34c27a;box-shadow:0 0 0 0 rgba(52,194,122,.5);animation:vwP 2.2s ease-out infinite}
+@keyframes vwP{0%{box-shadow:0 0 0 0 rgba(52,194,122,.55)}70%,100%{box-shadow:0 0 0 7px rgba(52,194,122,0)}}
+@media (max-width:640px){.vw{display:flex;margin:6px 0 0}}
 </style></head><body>
 <script>document.documentElement.setAttribute('data-theme','dark')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1097,7 +1101,7 @@ details p{padding-bottom:22px}
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 imKING</span>
+    <span>© 2026 imKING<span class="vw" id="vw" hidden><i aria-hidden="true"></i><b id="vwT">0</b> ogledov<em> · danes <b id="vwD">0</b></em></span></span>
     <nav aria-label="Povezave">
       <a href="https://www.knx.org/" rel="noopener">KNX sistem</a>
       <a href="https://pisrs.si/pregledPredpisa?id=PRAV13842" rel="noopener">Elektro inštalacije - Teh. smernice</a>
@@ -1822,6 +1826,18 @@ details p{padding-bottom:22px}
   function date(){ if(!dEl) return; try{ var t=(dF?dF.format(new Date()):new Date().toLocaleDateString('sl-SI')); dEl.textContent=t.charAt(0).toUpperCase()+t.slice(1); }catch(e){} }
   date(); setInterval(date,60000);
   load(); setInterval(load,600000);
+})();
+</script>
+<script>
+(function(){
+  /* števec ogledov (minimalističen): šteje obisk enkrat na sejo, prikaže skupaj in danes */
+  var box=document.getElementById('vw'); if(!box) return;
+  var live=/(^|\.)imking\.si$/.test(location.hostname), base=live?'':'https://www.imking.si', t=document.getElementById('vwT'), d=document.getElementById('vwD');
+  function put(j){ if(!j||typeof j.total!=='number') return; t.textContent=j.total.toLocaleString('sl-SI'); d.textContent=(j.today||0).toLocaleString('sl-SI'); box.hidden=false; }
+  var counted=false; try{ counted=sessionStorage.getItem('imking-view')==='1'; }catch(e){}
+  var opt=(live&&!counted)?{method:'POST'}:{};
+  if(!window.fetch) return;
+  fetch(base+'/api/views',opt).then(function(r){ return r.ok?r.json():null; }).then(function(j){ put(j); if(opt.method){ try{ sessionStorage.setItem('imking-view','1'); }catch(e){} } }).catch(function(){});
 })();
 </script>
 <script>
