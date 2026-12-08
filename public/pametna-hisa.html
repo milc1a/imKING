@@ -1241,7 +1241,7 @@ details p{padding-bottom:22px}
   })();
   document.getElementById('theme').addEventListener('click',function(){
     var next=current()==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
-    try{localStorage.setItem(KEY,next);}catch(e){}
+
     if(next==='light') raiseBlinds(); else lowerBlinds();
     window.dispatchEvent(new Event('resize'));
     slideBtns();
@@ -1779,10 +1779,9 @@ details p{padding-bottom:22px}
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ if(raf){ cancelAnimationFrame(raf); raf=0; } } else if(root.getAttribute('data-season')==='winter') startSnow(); });
   btn.addEventListener('click',function(){
     var w=root.getAttribute('data-season')!=='winter'; apply(w);
-    try{ localStorage.setItem(KEY,w?'winter':'summer'); }catch(e){}
   });
-  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
-  /* privzeto glede na realni čas: Dec–Feb zima, sicer poletje (shranjena izbira obiskovalca ima prednost) */
+  var saved=null; /* izbira se ne shranjuje: ob vsakem obisku velja privzeto po realnem času */
+  /* privzeto glede na realni čas: Dec–Feb zima, sicer poletje (ročna izbira velja samo do osvežitve strani) */
   var mo=0; try{ mo=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Ljubljana',month:'numeric'}).format(new Date()); }catch(e){ mo=new Date().getMonth()+1; }
   if(saved==='winter'||(saved!=='summer'&&(mo===12||mo<=2))) apply(true);
 })();
