@@ -1649,6 +1649,27 @@ details p{padding-bottom:22px}
   /* sprememba teme ali notranjih luči med odprtimi vrati */
   new MutationObserver(function(){ if(theta>0) draw(); }).observe(root,{attributes:true,attributeFilter:['data-theme','data-int']});
 })();
+(function(){
+  /* pritisk na tablico (spodaj levo) = enako kot gumb SENČILA: senčila gor/dol */
+  var hero=document.querySelector('.hero'), svg=document.getElementById('doorSvg'), sb=document.getElementById('shadesw');
+  var up=document.getElementById('shup'), dn=document.getElementById('shdn'); if(!hero||!svg||!sb||!up||!dn) return;
+  var TX=165, TY=1262, TW=300, TH=200, NS='http://www.w3.org/2000/svg';
+  function inTab(e){
+    if(e.target.closest&&e.target.closest('a,button,.chip,.toggle,header,.lightsw,.btns,[role=button]')) return false;
+    var m=svg.getScreenCTM(); if(!m) return null;
+    var pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; var p=pt.matrixTransform(m.inverse());
+    return (p.x>=TX&&p.x<=TX+TW&&p.y>=TY&&p.y<=TY+TH)?p:null;
+  }
+  var st=document.createElement('style'); st.textContent='@keyframes tapR{from{r:6;opacity:.9;stroke-width:6}to{r:70;opacity:0;stroke-width:1}}@keyframes tapG{0%{opacity:0}25%{opacity:1}100%{opacity:0}}.hero.tabptr{cursor:pointer}'; document.head.appendChild(st);
+  document.addEventListener('click',function(e){
+    var p=inTab(e); if(!p) return;
+    var r=document.createElementNS(NS,'circle'); r.setAttribute('cx',p.x); r.setAttribute('cy',p.y); r.setAttribute('r',6); r.setAttribute('fill','none'); r.setAttribute('stroke','#fff'); r.setAttribute('style','animation:tapR .7s ease-out forwards;pointer-events:none');
+    var gl=document.createElementNS(NS,'rect'); gl.setAttribute('x',TX+14); gl.setAttribute('y',TY+10); gl.setAttribute('width',TW-28); gl.setAttribute('height',TH-30); gl.setAttribute('rx',10); gl.setAttribute('fill','#bfe3ff'); gl.setAttribute('opacity',0); gl.setAttribute('style','animation:tapG .7s ease-out forwards;pointer-events:none');
+    svg.appendChild(gl); svg.appendChild(r); setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); if(gl.parentNode) gl.parentNode.removeChild(gl); },800);
+    (sb.getAttribute('data-state')==='up'?dn:up).click();
+  });
+  document.addEventListener('mousemove',function(e){ var h=hero.getBoundingClientRect(); if(e.clientY<h.top||e.clientY>h.bottom){ hero.classList.remove('tabptr'); return; } hero.classList.toggle('tabptr',!!inTab(e)); },{passive:true});
+})();
 </script>
 <script>
 (function(){
