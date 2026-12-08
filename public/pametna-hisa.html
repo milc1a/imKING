@@ -11,7 +11,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://www.imking.si/#imking", "name": "imKING", "alternateName": ["imKING pametna hiša", "imKING KNX"], "url": "https://www.imking.si/", "description": "imKING – načrtovanje, programiranje in izvedba pametne hiše s KNX inštalacijo: razsvetljava, ogrevanje, hlajenje, senčila in alarm v enem sistemu. Slovenija.", "image": "https://www.imking.si/images/hero-day.jpg", "email": "milan.kralj@siol.com", "inLanguage": "sl", "areaServed": {"@type": "Country", "name": "Slovenija"}, "knowsAbout": ["pametna hiša", "KNX", "KNX inštalacija", "pametna inštalacija", "avtomatizacija stavb", "ComfortClick", "pametno upravljanje razsvetljave, ogrevanja, hlajenja in senčil"], "founder": {"@type": "Person", "name": "Milan Kralj", "jobTitle": "Senior HW Engineer", "sameAs": ["https://www.linkedin.com/in/milan-kralj-bb33b542b/"]}, "sameAs": ["https://www.linkedin.com/in/milan-kralj-bb33b542b/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "imKING", "url": "https://www.imking.si/", "inLanguage": "sl"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Je vgradnja KNX pametne inštalacije smiselna?", "acceptedAnswer": {"@type": "Answer", "text": "Najbolj smiselna je pri novogradnji ali celoviti prenovi, ko se KNX kabelske povezave položijo skupaj z ostalo elektro inštalacijo. Ker gre za odprt svetovni standard, inštalacija ni vezana na enega proizvajalca in jo lahko kasneje dopolnjujete."}}, {"@type": "Question", "name": "Kaj vse lahko nadziram in krmilim preko KNX inštalacije?", "acceptedAnswer": {"@type": "Answer", "text": "Razsvetljavo, ogrevanje, hlajenje, senčila, varnostne sisteme in multimedijo. Vse deluje v enem sistemu, upravljate pa lahko s stikali na steni ali prek aplikacije."}}, {"@type": "Question", "name": "Glavne prednosti KNX instalacije", "acceptedAnswer": {"@type": "Answer", "text": "Več udobja in avtomatizacije, manjša poraba energije, zanesljivost in dolgoročna uporabnost, manj klasičnega ožičenja do stikal, centralno upravljanje ter večja varnost."}}, {"@type": "Question", "name": "Ali je KNX inštalacija dražja od klasične?", "acceptedAnswer": {"@type": "Answer", "text": "Da, vgradnja KNX inštalacije je praviloma dražja od klasične električne inštalacije, predvsem zaradi dražjih komponent, krmilnih modulov, načrtovanja in programiranja. Za orientacijo pri novogradnji enodružinske hiše je KNX za osnovno avtomatizacijo približno 20–40 % dražji, KNX za celovito pametno hišo pa približno 40–80 % dražji od klasične inštalacije."}}]}</script>
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* poletje / zima */
+#season{margin-right:8px}
+#season[aria-pressed="true"]{background:#fff!important;color:#1a4fa0!important;border-color:#fff!important}
+header:not(.over) #season[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
+:root[data-season="winter"] #snow{display:block}
+</style></head><body>
 <script>document.documentElement.setAttribute('data-theme','dark')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -713,9 +720,10 @@ details p{padding-bottom:22px}
   header .bar{padding-inline:10px;gap:6px}
   header .logo{font-size:clamp(14px,4.3vw,20px);gap:clamp(5px,1.6vw,10px)}
   header .right{gap:clamp(5px,1.8vw,12px)}
-  header nav ul{flex-wrap:nowrap;gap:clamp(6px,2.3vw,16px)}
-  header nav a{font-size:clamp(9.5px,3vw,15px);white-space:nowrap}
-  header .toggle{width:clamp(28px,8.4vw,38px);height:clamp(28px,8.4vw,38px)}
+  header nav ul{flex-wrap:nowrap;gap:clamp(5px,1.7vw,16px)}
+  header nav a{font-size:clamp(8.5px,2.6vw,15px);white-space:nowrap}
+  header .toggle{width:clamp(25px,7.2vw,38px);height:clamp(25px,7.2vw,38px)}
+  header .right{gap:clamp(4px,1.4vw,12px)} #season{margin-right:0}
   header .toggle svg{width:clamp(14px,4vw,18px);height:clamp(14px,4vw,18px)}
 }
 </style>
@@ -733,6 +741,9 @@ details p{padding-bottom:22px}
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </nav>
+      <button class="toggle" id="season" type="button" aria-pressed="false" aria-label="Preklopi poletje ali zima" title="Poletje / zima">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 4.1L12 6.2l2.4-2.1M9.6 19.9L12 17.8l2.4 2.1M3.9 10.4l3.1-.4-.6-3.1M20.1 13.6l-3.1.4.6 3.1M3.9 13.6l3.1.4-.6 3.1M20.1 10.4l-3.1-.4.6-3.1"/></svg>
+      </button>
       <button class="toggle" id="theme" type="button" aria-label="Preklopi temni ali svetli način">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -743,6 +754,7 @@ details p{padding-bottom:22px}
 
 <main>
   <div class="hero" id="domov">
+    <canvas id="snow" aria-hidden="true"></canvas>
     <img class="bandfill day-only" src="img/band-day.webp" alt="" aria-hidden="true">
   <div class="scene" aria-hidden="true">
       <img class="day-only" fetchpriority="high" decoding="async" src="img/9acad81f8c.webp" alt="" width="1920" height="1566">
@@ -1580,6 +1592,7 @@ details p{padding-bottom:22px}
   var theta=0, target=0, anim=null, MAXA=84*Math.PI/180;
   function dark(){ var t=root.getAttribute('data-theme'); if(t) return t==='dark'; return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches; }
   function srcImg(){ return document.querySelector(dark()?'.scene img.night-only':'.scene img.day-only'); }
+  Array.prototype.forEach.call(document.querySelectorAll('.scene img'),function(i){ i.addEventListener('load',function(){ if(theta>0) draw(); }); });
   var hall=new Image(); hall.onload=function(){ if(theta>0) draw(); }; hall.src="img/d0f5ae26dd.webp";
   function interior(){
     var lit=dark()&&root.getAttribute('data-int')!=='off';
@@ -1647,7 +1660,7 @@ details p{padding-bottom:22px}
   document.addEventListener('click',function(e){ if(!inDoor(e)) return; target=target===0?MAXA:0; run(); });
   document.addEventListener('mousemove',function(e){ var h=hero.getBoundingClientRect(); if(e.clientY<h.top||e.clientY>h.bottom){ hero.classList.remove('doorptr'); return; } hero.classList.toggle('doorptr',inDoor(e)); },{passive:true});
   /* sprememba teme ali notranjih luči med odprtimi vrati */
-  new MutationObserver(function(){ if(theta>0) draw(); }).observe(root,{attributes:true,attributeFilter:['data-theme','data-int']});
+  new MutationObserver(function(){ if(theta>0) draw(); }).observe(root,{attributes:true,attributeFilter:['data-theme','data-int','data-season']});
 })();
 (function(){
   /* pritisk na tablico (spodaj levo) = enako kot gumb SENČILA: senčila gor/dol */
@@ -1687,6 +1700,45 @@ details p{padding-bottom:22px}
     tap(act);
   });
   document.addEventListener('mousemove',function(e){ var h=hero.getBoundingClientRect(); if(e.clientY<h.top||e.clientY>h.bottom){ hero.classList.remove('tabptr'); return; } hero.classList.toggle('tabptr',!!inTab(e)); },{passive:true});
+})();
+</script>
+<script>
+(function(){
+  /* način ZIMA / POLETJE: zasnežena scena + padajoče snežinke */
+  var root=document.documentElement, KEY='imking-season', btn=document.getElementById('season'), cv=document.getElementById('snow'), hero=document.querySelector('.hero');
+  if(!btn||!cv||!hero) return;
+  var imgs=Array.prototype.slice.call(document.querySelectorAll('.scene img.day-only, .scene img.night-only')).filter(function(i){return !i.classList.contains('bandfill');});
+  imgs.forEach(function(i){ i.setAttribute('data-sum',i.getAttribute('src')); i.setAttribute('data-win',i.classList.contains('night-only')?'img/winter-night.webp':'img/winter-day.webp'); });
+  function apply(w){
+    root.setAttribute('data-season',w?'winter':'summer'); btn.setAttribute('aria-pressed',w?'true':'false');
+    imgs.forEach(function(i){ var u=i.getAttribute(w?'data-win':'data-sum'); if(i.getAttribute('src')===u) return;
+      var t=new Image(); t.onload=function(){ i.setAttribute('src',u); }; t.src=u; });
+    if(w) startSnow(); else stopSnow();
+  }
+  var g=cv.getContext('2d'), fl=[], raf=0, W=0, H=0, dpr=1, last=0;
+  function size(){ var r=hero.getBoundingClientRect(); dpr=Math.min(2,window.devicePixelRatio||1); W=Math.max(1,r.width); H=Math.max(1,r.height); cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    var n=Math.min(260,Math.round(W*H/7000)); while(fl.length<n) fl.push(mk(true)); fl.length=n; }
+  function mk(rand){ var z=Math.random(); return {x:Math.random()*W,y:rand?Math.random()*H:-10,r:.9+z*z*3.4,v:28+z*70,sw:.4+Math.random()*1.2,ph:Math.random()*6.28,a:.45+z*.5}; }
+  function frame(ts){
+    raf=requestAnimationFrame(frame); var dt=Math.min(.05,(ts-(last||ts))/1000); last=ts;
+    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    var day=root.getAttribute('data-theme')!=='dark';
+    if(day){ g.shadowColor='rgba(60,90,150,.55)'; g.shadowBlur=3; } else g.shadowBlur=0;
+    for(var i=0;i<fl.length;i++){ var f=fl[i]; f.y+=f.v*dt; f.ph+=f.sw*dt; f.x+=Math.sin(f.ph)*14*dt+6*dt;
+      if(f.y>H+6||f.x>W+8){ fl[i]=mk(false); fl[i].x=Math.random()*W; continue; }
+      g.globalAlpha=f.a; g.fillStyle='#fff'; g.beginPath(); g.arc(f.x,f.y,f.r,0,6.283); g.fill(); }
+    g.globalAlpha=1;
+  }
+  function startSnow(){ size(); if(!raf){ last=0; raf=requestAnimationFrame(frame); } }
+  function stopSnow(){ if(raf){ cancelAnimationFrame(raf); raf=0; } g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); }
+  window.addEventListener('resize',function(){ if(raf) size(); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ if(raf){ cancelAnimationFrame(raf); raf=0; } } else if(root.getAttribute('data-season')==='winter') startSnow(); });
+  btn.addEventListener('click',function(){
+    var w=root.getAttribute('data-season')!=='winter'; apply(w);
+    try{ localStorage.setItem(KEY,w?'winter':'summer'); }catch(e){}
+  });
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  if(saved==='winter') apply(true);
 })();
 </script>
 <script>
