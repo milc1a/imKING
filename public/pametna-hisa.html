@@ -20,12 +20,13 @@ header:not(.over) #season[aria-pressed="true"]{background:var(--ink)!important;c
 :root[data-season="winter"] #snow{display:block}
 
 /* ura in vreme */
-.hw{position:absolute;z-index:3;right:clamp(14px,4vw,72px);top:clamp(84px,10.5vh,118px);display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(120px,14vw,190px);pointer-events:none;color:#fff;text-shadow:0 1px 8px rgba(5,15,51,.55)}
+.hw{position:absolute;z-index:3;right:clamp(14px,4vw,72px);top:clamp(84px,10.5vh,118px);display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(150px,14vw,190px);pointer-events:none;color:#fff;text-shadow:0 1px 8px rgba(5,15,51,.55)}
 .hw-clock{width:clamp(96px,10vw,132px);aspect-ratio:1;border-radius:50%;background:rgba(8,24,70,.34);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px -12px rgba(5,15,51,.55)}
 .hw-clock svg{width:100%;height:100%;display:block}
 .hw .cf{fill:none}.hw .tk{stroke:rgba(255,255,255,.55);stroke-width:1.2;stroke-linecap:round}.hw .tk.mj{stroke:#fff;stroke-width:2.4}
 .hw .ch{stroke:#fff;stroke-width:3.4;stroke-linecap:round}.hw .ch.cm{stroke-width:2.4}.hw .cs{stroke:#ff8a2b;stroke-width:1.3;stroke-linecap:round}.hw .cd{fill:#ff8a2b}
 .hw-w{width:100%;padding:10px 12px 11px;border-radius:18px;background:rgba(8,24,70,.34);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px -12px rgba(5,15,51,.55);text-align:center}
+.hw-d{font-size:clamp(10.5px,.95vw,12.5px);font-weight:600;letter-spacing:.02em;margin-bottom:6px;opacity:.95}
 .hw-ic{width:100%;height:auto;max-height:78px;display:block;overflow:hidden;border-radius:10px}
 .hw-t{display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-top:4px}.hw-t b{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.02em}.hw-t span{font-size:clamp(11px,1vw,13px);opacity:.92}
 .hw-p{margin-top:5px;font-size:clamp(9.5px,.85vw,11.5px);letter-spacing:.08em;text-transform:uppercase;opacity:.78;font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -37,7 +38,7 @@ header:not(.over) #season[aria-pressed="true"]{background:var(--ink)!important;c
 @keyframes wTw{0%,100%{opacity:.35}50%{opacity:1}}
 .hw-ic .rays{transform-origin:34px 30px;animation:wRot 24s linear infinite}.hw-ic .cl{animation:wDrift 7s ease-in-out infinite}.hw-ic .cl2{animation:wDrift 9s ease-in-out -3s infinite}
 .hw-ic .dr{animation:wFall 1s linear infinite}.hw-ic .fl{animation:wFlake 2.6s linear infinite}.hw-ic .bolt{animation:wBolt 3.4s linear infinite}.hw-ic .fg{animation:wFog 6s ease-in-out infinite}.hw-ic .st{animation:wTw 2.4s ease-in-out infinite}
-@media (max-width:1000px){.hw{display:contents}.hw-clock{position:absolute;z-index:3;right:8px;top:60px;width:58px}.hw-w{position:absolute;z-index:3;left:8px;top:60px;width:auto;display:flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:16px;text-align:left}.hw-ic{width:34px;height:24px;max-height:none;flex:none}.hw-t{margin:0;align-items:flex-start}.hw-t b{font-size:13px}.hw-t span,.hw-p{display:none}}
+@media (max-width:1000px){.hw{display:contents}.hw-clock{position:absolute;z-index:3;right:8px;top:60px;width:58px}.hw-w{position:absolute;z-index:3;left:8px;top:60px;width:auto;display:flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:16px;text-align:left}.hw-ic{width:34px;height:24px;max-height:none;flex:none}.hw-t{margin:0;align-items:flex-start}.hw-t b{font-size:13px}.hw-t span,.hw-p,.hw-d{display:none}}
 @media (prefers-reduced-motion:reduce){.hw-ic *{animation:none!important}}
 </style></head><body>
 <script>document.documentElement.setAttribute('data-theme','dark')</script>
@@ -781,6 +782,7 @@ details p{padding-bottom:22px}
         <svg viewBox="0 0 120 120" id="clk" aria-hidden="true"><circle cx="60" cy="60" r="57" class="cf"/><g id="clkT"></g><line id="clkH" x1="60" y1="60" x2="60" y2="35" class="ch"/><line id="clkM" x1="60" y1="60" x2="60" y2="22" class="ch cm"/><line id="clkS" x1="60" y1="70" x2="60" y2="16" class="cs"/><circle cx="60" cy="60" r="3.6" class="cd"/></svg>
       </div>
       <div class="hw-w" id="hwW" aria-live="polite">
+        <div class="hw-d" id="hwDate"></div>
         <svg class="hw-ic" id="hwIc" viewBox="0 0 100 70" aria-hidden="true"></svg>
         <div class="hw-t"><b id="hwT">–°</b><span id="hwD">Vreme se nalaga</span></div>
         <div class="hw-p">Gornja Radgona</div>
@@ -1816,6 +1818,9 @@ details p{padding-bottom:22px}
       .then(function(j){ if(j&&j.current) show(j.current); })
       .catch(function(){ dd.textContent='Vreme ni na voljo'; });
   }
+  var dEl=document.getElementById('hwDate'), dF=null; try{ dF=new Intl.DateTimeFormat('sl-SI',{timeZone:'Europe/Ljubljana',weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){}
+  function date(){ if(!dEl) return; try{ var t=(dF?dF.format(new Date()):new Date().toLocaleDateString('sl-SI')); dEl.textContent=t.charAt(0).toUpperCase()+t.slice(1); }catch(e){} }
+  date(); setInterval(date,60000);
   load(); setInterval(load,600000);
 })();
 </script>
