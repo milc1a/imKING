@@ -1668,17 +1668,23 @@ details p{padding-bottom:22px}
     var r=document.createElementNS(NS,'circle'); r.setAttribute('cx',312); r.setAttribute('cy',1397); r.setAttribute('r',6); r.setAttribute('fill','none'); r.setAttribute('stroke','#fff'); r.setAttribute('style','animation:tapR .7s ease-out forwards;pointer-events:none');
     svg.appendChild(r); setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); },800);
   }
-  function act(){ (sb.getAttribute('data-state')==='up'?dn:up).click(); }
-  document.addEventListener('click',function(e){
-    var p=inTab(e); if(!p||busy) return;
-    if(!hd||!hd.animate){ ripple(); act(); return; }
+  var internal=false;
+  function act(){ internal=true; try{ (sb.getAttribute('data-state')==='up'?dn:up).click(); } finally{ internal=false; } }
+  /* animacija prsta: dvig od tablice in ponoven pritisk; cb se sproži ob stiku (ali takoj, če animacije ni) */
+  function tap(cb){
+    if(!hd||!hd.animate){ ripple(); if(cb) cb(); return; }
     busy=true; var n=isDark()?'night':'day';
     bg.setAttribute('href','img/handbg-'+n+'.webp'); hd.setAttribute('href','img/hand-'+n+'.webp');
     bg.style.opacity=1; hd.style.opacity=1;
-    /* prst se dvigne od tablice (proti gledalcu) in nato pritisne nazaj; ob stiku se sproži dejanje */
     var an=hd.animate([{transform:'none',offset:0},{transform:'translate(6px,20px) scale(1.06)',offset:.42,easing:'ease-in'},{transform:'translate(6px,20px) scale(1.06)',offset:.56,easing:'ease-in'},{transform:'none',offset:1}],{duration:950,easing:'ease-out'});
-    var done=false; function fin(){ if(done) return; done=true; ripple(); act(); setTimeout(function(){ bg.style.opacity=0; hd.style.opacity=0; busy=false; },180); }
+    var done=false; function fin(){ if(done) return; done=true; ripple(); if(cb) cb(); setTimeout(function(){ bg.style.opacity=0; hd.style.opacity=0; busy=false; },180); }
     an.onfinish=fin; setTimeout(fin,1100);
+  }
+  document.addEventListener('click',function(e){
+    if(internal||busy) return;
+    if(e.target.closest&&e.target.closest('.lightsw')){ tap(null); return; }   /* gumbi: prst pritisne tablico, dejanje gumba steče takoj */
+    var p=inTab(e); if(!p) return;
+    tap(act);
   });
   document.addEventListener('mousemove',function(e){ var h=hero.getBoundingClientRect(); if(e.clientY<h.top||e.clientY>h.bottom){ hero.classList.remove('tabptr'); return; } hero.classList.toggle('tabptr',!!inTab(e)); },{passive:true});
 })();
