@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 const PATH = "stats/views.json";
+/* prikazano število = dejansko štetje + zamik (števec se začne pri 100) */
+const OFFSET = Number(process.env.VIEWS_OFFSET ?? 99);
 type Stats = { total: number; days: Record<string, number> };
 
 const CORS = {
@@ -31,7 +33,7 @@ async function read(): Promise<Stats> {
 }
 
 function view(s: Stats) {
-  return { total: s.total, today: s.days[today()] || 0 };
+  return { total: s.total + OFFSET, today: s.days[today()] || 0 };
 }
 
 export async function OPTIONS() {
