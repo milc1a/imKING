@@ -16,8 +16,8 @@
 #season{margin-right:-21px}
 #season[aria-pressed="true"]{background:#fff!important;color:#1a4fa0!important;border-color:#fff!important}
 header:not(.over) #season[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
-#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
-:root[data-season="winter"] #snow{display:block}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 2.4s ease-in-out}
+:root[data-season="winter"] #snow{opacity:1}
 
 /* ura in vreme */
 .hw{position:absolute;z-index:3;right:clamp(14px,4vw,72px);top:clamp(84px,10.5vh,118px);display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(150px,14vw,190px);pointer-events:none;color:#fff;text-shadow:0 1px 8px rgba(5,15,51,.55)}
@@ -47,7 +47,6 @@ header:not(.over) #season[aria-pressed="true"]{background:var(--ink)!important;c
 @media (max-width:640px){.vw{display:flex;margin:6px 0 0}}
 .seotxt{padding:48px 0 8px}.seotxt h2{font-size:clamp(17px,2vw,22px);margin:0 0 12px}.seotxt p{max-width:78ch;margin:0 0 10px;font-size:14px;line-height:1.65;color:var(--muted)}
 html.pre body{opacity:0}
-body{transition:opacity .9s linear}
 </style></head><body>
 <script>
 /* privzeti režim določen pred prvim izrisom (brez utripanja): dan/noč po sončnem vzhodu/zahodu v Gornji Radgoni, zima Dec–Feb */
@@ -94,7 +93,7 @@ body{transition:opacity .9s linear}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:28px;margin:0;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:28px;margin:0;-webkit-font-smoothing:antialiased;transition:opacity 1.2s ease-in-out,background-color 1.4s ease,color 1.4s ease}
 a{color:var(--primary);text-underline-offset:3px}
 a:hover{color:var(--primary-strong)}
 :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
@@ -166,18 +165,18 @@ section{padding-block:var(--space-40);border-top:1px solid var(--line)}
 .head{display:grid;gap:var(--space-6);margin-bottom:var(--space-24);max-width:640px}
 
 /* hero: the house by day (light theme) or by night (dark theme); the scene crossfades on theme change */
-.hero{position:relative;margin-top:-72px;min-height:clamp(760px,78vw,1180px);background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;isolation:isolate;transition:background-color 1.2s}
+.hero{position:relative;margin-top:-72px;min-height:clamp(760px,78vw,1180px);background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;isolation:isolate;transition:background-color 2.6s ease-in-out}
 @media (max-width:640px){.hero{min-height:940px}}
 .scene{--lift:32px;position:absolute;inset:calc(-1*var(--lift)) 0 var(--lift) 0;z-index:-1;animation:settle 14s var(--ease) both}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--hero-fade);z-index:-1;pointer-events:none}
 @keyframes settle{from{transform:scale(1.07)}to{transform:none}}
 .scene img,.scene svg,.scene canvas,.layer{position:absolute;inset:0;width:100%;height:100%}
 .scene img{object-fit:cover;object-position:50% 100%}
-.night-only,.day-only{transition:opacity 1.4s var(--ease)}
+.night-only,.day-only{transition:opacity 2.6s cubic-bezier(.45,0,.25,1)}
 .night-only{opacity:var(--is-night)}
 .day-only{opacity:calc(1 - var(--is-night))}
 .sky-day{background:linear-gradient(to bottom,#6aa5ea 0%,#a9cdf3 40%,#e3eef7 62%,#f3e9d8 72%)}
-.orb{position:absolute;z-index:1;left:12%;top:15%;border-radius:50%;transition:transform 1.6s var(--ease),opacity 1.4s var(--ease)}
+.orb{position:absolute;z-index:1;left:12%;top:15%;border-radius:50%;transition:transform 2.8s cubic-bezier(.45,0,.25,1),opacity 2.6s cubic-bezier(.45,0,.25,1)}
 /* sun: a blown-out white disc with a soft warm bloom, no rays */
 .orb-sun{width:64px;height:64px;background:radial-gradient(circle,#ffffff 0,#fffffd 50%,#fff8de 68%,rgba(255,242,200,.6) 84%,rgba(255,238,190,0) 100%);box-shadow:0 0 14px 7px rgba(255,255,248,.95),0 0 60px 30px rgba(255,247,218,.62),0 0 170px 90px rgba(255,238,192,.26);transform:translateY(calc(var(--is-night)*160px))}
 .orb-sun::after{content:"";position:absolute;inset:-210px;border-radius:50%;background:radial-gradient(circle,rgba(255,251,238,.42) 0,rgba(255,243,212,.18) 26%,rgba(255,236,192,.06) 50%,rgba(255,236,192,0) 70%);pointer-events:none}
@@ -190,20 +189,20 @@ section{padding-block:var(--space-40);border-top:1px solid var(--line)}
 .clouds g:nth-child(3){animation-duration:150s;animation-delay:-70s}
 @keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
 .cloud{fill:#ffffff}
-.iwoff{opacity:0;transition:opacity 1s ease;filter:blur(.6px)}
+.iwoff{opacity:0;transition:opacity 1.8s ease;filter:blur(.6px)}
 :root[data-int="off"] .iwoff{opacity:1}
-.glow.iw{transition:opacity 1s ease}
+.glow.iw{transition:opacity 1.8s ease}
 .glow.iw{fill:#ffc48a}
-.toff{opacity:0;transition:opacity 1s ease;pointer-events:none}
+.toff{opacity:0;transition:opacity 1.8s ease;pointer-events:none}
 :root[data-tree="off"] .toff{opacity:1}
-.glow.tw{transition:opacity 1s ease}
+.glow.tw{transition:opacity 1.8s ease}
 :root[data-tree="off"] .glow.tw{opacity:0!important}
 :root[data-int="off"] .glow.iw{opacity:0!important}
-.blinds.open.ioff .lit{opacity:0;transition:opacity .9s ease}
-.blinds.open.ioff .nd{opacity:.7;transition:opacity .9s ease}
-#slat rect{transition:opacity .9s ease}
+.blinds.open.ioff .lit{opacity:0;transition:opacity 1.6s ease}
+.blinds.open.ioff .nd{opacity:.7;transition:opacity 1.6s ease}
+#slat rect{transition:opacity 1.6s ease}
 .blinds.ioff #slat rect:nth-child(3){opacity:0}
-.blinds.ioff rect[fill="url(#refl)"],.blinds.ioff g[filter="url(#blurS)"]{opacity:0;transition:opacity .9s ease}
+.blinds.ioff rect[fill="url(#refl)"],.blinds.ioff g[filter="url(#blurS)"]{opacity:0;transition:opacity 1.6s ease}
 .blinds.ioff #slat rect:nth-child(1){fill:#16191d;opacity:1}
 .hero.ptr{cursor:pointer}
 .hero.doorptr{cursor:pointer}
@@ -216,7 +215,7 @@ section{padding-block:var(--space-40);border-top:1px solid var(--line)}
 @media (max-width:640px){.hero-copy{padding-top:calc(72px + var(--space-4))}}
 .hero .status{display:inline-flex;align-items:center;gap:10px;margin-bottom:var(--space-6);color:var(--hero-muted)}
 .status i{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:beat 2.4s var(--ease) infinite}
-.hero h1{color:var(--hero-ink);margin-bottom:var(--space-6);max-width:none;white-space:nowrap;font-size:clamp(22px,5.2vw,60px);text-shadow:var(--hero-shadow);transition:color 1s}
+.hero h1{color:var(--hero-ink);margin-bottom:var(--space-6);max-width:none;white-space:nowrap;font-size:clamp(22px,5.2vw,60px);text-shadow:var(--hero-shadow);transition:color 2s ease-in-out}
 .hero .lead{color:var(--hero-muted);margin-bottom:56px;max-width:52ch}
 @media (max-width:640px){.hero .lead{font-size:17px;line-height:27px}}
 .hero-copy{position:static}
@@ -234,7 +233,7 @@ section{padding-block:var(--space-40);border-top:1px solid var(--line)}
 .hero .link::after{background:var(--hero-line)}
 .hero .link:hover{color:var(--hero-ink)}
 .hero .link:hover::after{background:var(--hero-ink)}
-.chip{position:absolute;right:var(--space-6);bottom:calc(var(--space-6) + 140px);transition:opacity 1.4s var(--ease);display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--hero-line);border-radius:999px;background:var(--hero-chip);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:400 12px/16px var(--font-mono);color:var(--hero-muted);animation:chipIn .8s var(--ease) 2.4s both}
+.chip{position:absolute;right:var(--space-6);bottom:calc(var(--space-6) + 140px);transition:opacity 2.4s ease-in-out;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--hero-line);border-radius:999px;background:var(--hero-chip);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:400 12px/16px var(--font-mono);color:var(--hero-muted);animation:chipIn .8s var(--ease) 2.4s both}
 .lightsw{min-width:262px;justify-content:space-between;position:absolute;z-index:3;right:var(--space-6);bottom:calc(var(--space-6) + 54px);display:flex;align-items:center;gap:10px;padding:9px 14px 9px 12px;border:1px solid var(--hero-line);border-radius:999px;background:var(--hero-chip);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 11.5px/16px var(--font-mono);letter-spacing:.08em;color:var(--hero-ink);cursor:pointer;transition:border-color .3s,background-color .3s;animation:chipIn .8s var(--ease) 2.6s both}
 .lightsw:hover{border-color:rgba(255,214,120,.6)}
 .lightsw:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
@@ -263,22 +262,22 @@ section{padding-block:var(--space-40);border-top:1px solid var(--line)}
 :root[data-theme="dark"] .blinds:not(.ioff) rect[fill="url(#refl)"],:root[data-theme="dark"] .blinds:not(.ioff) rect[fill="url(#hill)"],:root[data-theme="dark"] .blinds:not(.ioff) rect[fill="url(#vig)"],:root[data-theme="dark"] .blinds:not(.ioff) g[filter="url(#blurS)"],:root[data-theme="dark"] .blinds:not(.ioff) rect[filter="url(#grain)"]{opacity:0}
 .blinds{pointer-events:none}
 .blinds .pack{display:none}
-#glassdk,#glasswm{opacity:0;transition:opacity .8s ease}
+#glassdk,#glasswm{opacity:0;transition:opacity 1.6s ease}
 :root[data-theme="dark"] .blinds g[filter="url(#blurI)"]{filter:brightness(.56)}
 :root[data-theme="dark"] .blinds:not(.ioff) g[filter="url(#blurI)"]{filter:brightness(.56)}
 :root[data-theme="dark"] .blinds g[filter="url(#blurX)"]{filter:contrast(1.3) saturate(.95)}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) .blinds g[filter="url(#blurI)"]{filter:brightness(.63)}:root:not([data-theme]) .blinds g[filter="url(#blurX)"]{filter:contrast(1.18) saturate(.85)}}
-.blinds.gdark #glassdk{opacity:.32;transition:opacity 1.2s ease}
-.blinds.gdark #glasswm{opacity:.2;mix-blend-mode:screen;transition:opacity 1.2s ease}
+.blinds.gdark #glassdk{opacity:.32;transition:opacity 2.2s ease}
+.blinds.gdark #glasswm{opacity:.2;mix-blend-mode:screen;transition:opacity 2.2s ease}
 .blinds.gdark.ioff #glassdk{opacity:0}
 .blinds.nightup.ioff .lit{opacity:0}
 .blinds.nightlow.ioff .lit{opacity:0}
-.blinds.nightlow.ioff .nd{opacity:.7;transition:opacity .9s ease}
+.blinds.nightlow.ioff .nd{opacity:.7;transition:opacity 1.6s ease}
 .blinds.nightup.ioff .nd{opacity:.7;transition:opacity 1.5s ease}
 .blinds.nightup.ioff .hang>:first-child{opacity:0}
 :root[data-theme="dark"] .blinds .gt{opacity:0}
-:root[data-theme="dark"] .blinds .nd{opacity:0;transition:opacity 1s ease}
-:root[data-theme="dark"] .blinds .lit{fill:#ffdcb9;opacity:.09;mix-blend-mode:screen;transition:opacity 1s ease}
+:root[data-theme="dark"] .blinds .nd{opacity:0;transition:opacity 1.8s ease}
+:root[data-theme="dark"] .blinds .lit{fill:#ffdcb9;opacity:.09;mix-blend-mode:screen;transition:opacity 1.8s ease}
 :root[data-theme="dark"] .blinds.ioff .nd{opacity:.7}
 :root[data-theme="dark"] .blinds.ioff .lit{opacity:0}
 #glassdk,#glasswm{display:none}
@@ -288,12 +287,12 @@ section{padding-block:var(--space-40);border-top:1px solid var(--line)}
 .blinds.show{opacity:1!important;z-index:1}
 .blinds .gbk{display:none}
 :root[data-theme="light"] .blinds .gbk{display:block}
-.blinds g[filter="url(#blurI)"]{transition:opacity 1s ease}
+.blinds g[filter="url(#blurI)"]{transition:opacity 1.8s ease}
 :root[data-theme="light"] .blinds g[filter="url(#blurI)"]{opacity:.22}
 .blinds.instant,.blinds.instant *{transition:none!important}
 /* lamele se ponoči odprejo: skozi reže se vidi osvetljena notranjost */
-.blinds .nd,.blinds .lit{opacity:0;transition:opacity 1.2s ease}
-.blinds .hang>:first-child{transition:opacity 1.2s ease}
+.blinds .nd,.blinds .lit{opacity:0;transition:opacity 2.2s ease}
+.blinds .hang>:first-child{transition:opacity 2.2s ease}
 .blinds.open .nd{opacity:.62;transition:opacity 5s ease}
 .blinds.open .lit{opacity:.68;transition:opacity 5s ease}
 .blinds.open .hang>:first-child{opacity:0;transition:opacity 5s ease}
@@ -573,11 +572,11 @@ footer{border-top:1px solid var(--line);padding-block:var(--space-12)}
 :root[data-theme="dark"] .blinds.ioff g[filter="url(#blurX)"]{filter:contrast(1.26) saturate(1)}
 :root[data-theme="dark"] .blinds.ioff rect[fill="url(#vig)"],:root[data-theme="dark"] .blinds.ioff rect[fill="url(#hill)"]{opacity:1}
 :root[data-theme="dark"] .blinds.ioff .gt{opacity:.45}
-:root[data-theme="dark"] .blinds .gbk{display:block;opacity:0;transition:opacity 1s ease}
+:root[data-theme="dark"] .blinds .gbk{display:block;opacity:0;transition:opacity 1.8s ease}
 :root[data-theme="dark"] .blinds.ioff .gbk{opacity:1}
 :root[data-theme="dark"] .blinds .gbk[fill="#3a434c"]{opacity:1;transition:none}
-:root[data-theme="dark"] .blinds .gt,:root[data-theme="dark"] .blinds rect[fill="url(#vig)"],:root[data-theme="dark"] .blinds rect[fill="url(#hill)"],:root[data-theme="dark"] .blinds g[filter="url(#blurS)"],:root[data-theme="dark"] .blinds rect[fill="url(#refl)"]{transition:opacity 1s ease}
-:root[data-theme="dark"] .blinds g[filter="url(#blurI)"],:root[data-theme="dark"] .blinds g[filter="url(#blurX)"]{transition:opacity 1s ease,filter 1s ease}
+:root[data-theme="dark"] .blinds .gt,:root[data-theme="dark"] .blinds rect[fill="url(#vig)"],:root[data-theme="dark"] .blinds rect[fill="url(#hill)"],:root[data-theme="dark"] .blinds g[filter="url(#blurS)"],:root[data-theme="dark"] .blinds rect[fill="url(#refl)"]{transition:opacity 1.8s ease}
+:root[data-theme="dark"] .blinds g[filter="url(#blurI)"],:root[data-theme="dark"] .blinds g[filter="url(#blurX)"]{transition:opacity 1.8s ease,filter 1s ease}
 
 .frm{display:none}
 :root[data-theme="dark"] .frm{display:block}
@@ -1783,10 +1782,16 @@ details p{padding-bottom:22px}
     root.setAttribute('data-season',w?'winter':'summer'); btn.setAttribute('aria-pressed',w?'true':'false');
     imgs.forEach(function(i){ var u=i.getAttribute(w?'data-win':'data-sum'); if(i.getAttribute('src')===u) return;
       if(now){ i.setAttribute('src',u); return; }
-      var t=new Image(); t.onload=function(){ i.setAttribute('src',u); }; t.src=u; });
-    if(w) startSnow(); else stopSnow();
+      var t=new Image(); t.onload=function(){
+        var c=i.cloneNode(false); c.removeAttribute('id'); c.setAttribute('aria-hidden','true'); c.style.pointerEvents='none';
+        i.parentNode.insertBefore(c,i.nextSibling); i.setAttribute('src',u);
+        c.style.transition='none'; c.style.opacity=getComputedStyle(i).opacity; void c.offsetWidth;
+        c.style.transition='opacity 2.6s cubic-bezier(.45,0,.25,1)'; c.style.opacity=0;
+        setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },2800);
+      }; t.src=u; });
+    if(w){ clearTimeout(sT); startSnow(); } else { clearTimeout(sT); sT=setTimeout(stopSnow,2500); }
   }
-  var g=cv.getContext('2d'), fl=[], raf=0, W=0, H=0, dpr=1, last=0;
+  var sT=0, g=cv.getContext('2d'), fl=[], raf=0, W=0, H=0, dpr=1, last=0;
   function size(){ var r=hero.getBoundingClientRect(); dpr=Math.min(2,window.devicePixelRatio||1); W=Math.max(1,r.width); H=Math.max(1,r.height); cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     var n=Math.min(650,Math.round(W*H/2600)); while(fl.length<n) fl.push(mk(true)); fl.length=n; }
   function mk(rand){ var z=Math.random(); return {x:Math.random()*W,y:rand?Math.random()*H:-10,r:1+z*z*4.2,v:34+z*85,sw:.4+Math.random()*1.2,ph:Math.random()*6.28,a:.45+z*.5}; }
