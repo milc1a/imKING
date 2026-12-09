@@ -777,7 +777,7 @@ details p{padding-bottom:22px}
 
 <header id="top">
   <div class="wrap bar">
-    <a class="logo" href="#domov"><i aria-hidden="true"></i><b style="font-weight:inherit">IM<span>KING</span></b></a>
+    <a class="logo" href="/" id="homelogo" aria-label="IMKING – domača stran"><i aria-hidden="true"></i><b style="font-weight:inherit">IM<span>KING</span></b></a>
     <div class="right">
       <nav aria-label="Glavni meni">
         <ul>
@@ -1967,6 +1967,18 @@ details p{padding-bottom:22px}
   $('zTL').addEventListener('click',dimm); $('zBR').addEventListener('click',blind);
   ['zTL','zBR'].forEach(function(i){ $(i).addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $(i).dispatchEvent(new Event('click')); } }); });
   draw(); requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* logo IMKING: vedno na domačo (vstopno) stran – na vrh strani, brez ponovnega nalaganja */
+(function(){
+  var a=document.getElementById('homelogo'); if(!a) return;
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    document.querySelectorAll('.gal.open,.gal.on,.gal.show').forEach(function(g){ g.classList.remove('open','on','show'); });
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(x){}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
 })();
 </script>
 </body></html>
