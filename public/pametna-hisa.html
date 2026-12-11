@@ -2019,10 +2019,10 @@ details p{padding-bottom:22px}
   var cx=cv.getContext('2d'), A=new Image(), B=new Image(), got=0, vis=false, raf=0, t0=0;
   /* [xL,xR, yTopL,yTopR, yBotL,yBotR, vpX,vpY, xRef]  – vpX=0: ravna okna */
   var W=[
-    [366,521,276,276,858,858,0,0,0],
-    [566,832,284,284,853,853,0,0,0],
-    [1850,2096,272,272,866,866,0,0,0],
-    [2146,2296,266,266,846,846,0,0,0]
+    [357,521,276,276,858,858,0,0,0],
+    [557,832,284,284,853,853,0,0,0],
+    [1841,2096,272,272,866,866,0,0,0],
+    [2137,2296,266,266,846,846,0,0,0]
   ];
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   function ye(w,x,u){ return w[6]?w[7]+(u-w[7])*(w[6]-x)/(w[6]-w[8]):u; }
@@ -2031,7 +2031,7 @@ details p{padding-bottom:22px}
     W.forEach(function(w){
       var xr=w[8]||w[0], yt=w[2]+(w[3]-w[2])*((xr-w[0])/(w[1]-w[0]));
       var yb=w[4]+(w[5]-w[4])*((xr-w[0])/(w[1]-w[0]));
-      var u=yt+(yb-yt)*(0.05+0.95*p);
+      var u=yt+(yb-yt)*(0.025+0.975*p);
       var eL=ye(w,w[0],u), eR=ye(w,w[1],u);
       cx.save(); cx.beginPath();
       cx.moveTo(w[0],w[2]); cx.lineTo(w[1],w[3]); cx.lineTo(w[1],eR); cx.lineTo(w[0],eL); cx.closePath(); cx.clip();
@@ -2049,7 +2049,7 @@ details p{padding-bottom:22px}
   }
   function tick(now){ if(!vis) return; if(!t0) t0=now; draw(pos(now-t0)); raf=requestAnimationFrame(tick); }
   function ready(){ if(++got<2) return; draw(1); if(!still && vis){ t0=0; raf=requestAnimationFrame(tick); } }
-  A.onload=B.onload=ready; A.src='img/room-down.webp?v=4'; B.src='img/room-up.webp?v=5';
+  A.onload=B.onload=ready; A.src='img/room-down.webp?v=4'; B.src='img/room-up.webp?v=7';
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(x){ vis=x.isIntersecting; cancelAnimationFrame(raf); if(vis&&got>=2&&!still){ t0=0; raf=requestAnimationFrame(tick); } }); },{threshold:.1}).observe(fg);
   } else vis=true;
