@@ -788,12 +788,8 @@ details p{padding-bottom:22px}
 .roompic{margin-top:var(--space-6,24px)}
 .roompic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bathpic{aspect-ratio:2576/1190}
-.bathpic .lit{animation:bathLights 28s linear infinite;animation-play-state:paused}
-.bathpic.on .lit{animation-play-state:running}
-@keyframes bathLights{0%,14%{opacity:1;animation-timing-function:ease-in-out}43%,57%{opacity:0;animation-timing-function:ease-in-out}86%,100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.bathpic .lit{animation:none}}
 .lightbtn{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 7px;border:0;border-radius:0;background:none;text-shadow:0 0 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.55);color:#fff;font:600 7px/1 inherit;letter-spacing:.05em;cursor:pointer;transition:opacity .3s}
-.lightbtn .lb-row{display:flex;align-items:center;gap:4px}
+.lightbtn .lb-row{align-self:flex-start;display:flex;align-items:center;gap:4px}
 .lightbtn .lb-s{width:16px;text-align:left;font-weight:700}
 .lightbtn.wide .lb-s{width:18px}
 .lightbtn:hover{opacity:.85}
@@ -1043,8 +1039,9 @@ details p{padding-bottom:22px}
         <button type="button" class="lightbtn wide" id="roombtn" aria-pressed="true" aria-label="Senčila GOR/DOL"><span class="lb-l">SENČILA</span><span class="lb-row"><span class="lb-dot"></span><b class="lb-s">DOL</b></span></button>
       </figure>
       <figure class="refpic roompic bathpic" id="bathpic" data-reveal>
-        <img src="img/bath-off.webp" alt="Kopalnica z ugasnjeno ambientalno osvetlitvijo" loading="lazy" width="2576" height="1190">
-        <img class="lit" src="img/bath-on.webp" alt="Kopalnica s prižgano ambientalno osvetlitvijo – KNX krmiljenje svetlobnih scen" loading="lazy" width="2576" height="1190">
+        <img src="img/bath-off.webp?v=2" alt="Kopalnica z ugasnjeno ambientalno osvetlitvijo" loading="lazy" width="2576" height="1190">
+        <img class="lit" src="img/bath-on.webp?v=2" alt="Kopalnica s prižgano ambientalno osvetlitvijo – KNX krmiljenje svetlobnih scen" loading="lazy" width="2576" height="1190">
+        <button type="button" class="lightbtn" id="bathbtn" aria-pressed="true" aria-label="Ambientalna osvetlitev ON/OFF"><span class="lb-l">AMB. OSVETLITEV</span><span class="lb-row"><span class="lb-dot"></span><b class="lb-s">ON</b></span></button>
       </figure>
     </div>
   </section>
@@ -2075,8 +2072,13 @@ details p{padding-bottom:22px}
 })();
 </script>
 <script>
-(function(){var f=document.getElementById('bathpic'); if(!f) return;
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ f.classList.toggle('on',x.isIntersecting); }); },{threshold:.15}).observe(f); } else f.classList.add('on');
+(function(){var f=document.getElementById('bathpic'),b=document.getElementById('bathbtn'); if(!f||!b) return;
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.querySelector('.lb-s').textContent=on?'ON':'OFF';
+    f.classList.toggle('m-off',!on);
+  });
 })();
 </script>
 <script>
