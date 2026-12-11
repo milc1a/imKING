@@ -788,6 +788,15 @@ details p{padding-bottom:22px}
 .refcap{max-width:1100px;margin:14px auto 0;text-align:left;font-size:13px;line-height:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .roompic{margin-top:var(--space-6,24px)}
 .roompic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lampdim{position:absolute;left:14px;bottom:12px;z-index:3;display:grid;grid-template-columns:max-content 1fr;align-items:center;column-gap:8px;row-gap:3px;padding:4px 7px;color:#fff;font:600 7px/1 inherit;letter-spacing:.05em;text-shadow:0 0 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.55)}
+.lampdim .lb-l{grid-column:1/3}
+.lampdim output{font-size:inherit;font-weight:700;width:22px;text-align:left}
+.lampdim input[type=range]{-webkit-appearance:none;appearance:none;width:92px;height:4px;border-radius:999px;background:linear-gradient(90deg,#ffc94d var(--p,100%),#4b5563 var(--p,100%));outline:0;margin:0;cursor:pointer}
+.lampdim input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 6px rgba(255,201,77,.8)}
+.lampdim input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 6px rgba(255,201,77,.8)}
+.lampdim input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.lampfig .lit{transition:opacity .25s linear}
+.lampfig.lampfig .lit{opacity:var(--lv,1)}
 .bathpic{aspect-ratio:2576/1190}
 .lightbtn{position:absolute;left:14px;bottom:12px;z-index:3;display:grid;grid-template-columns:max-content 1fr;align-items:center;column-gap:6px;row-gap:3px;justify-items:start;padding:4px 7px;border:0;border-radius:0;background:none;text-shadow:0 0 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.55);color:#fff;font:600 7px/1 inherit;letter-spacing:.05em;cursor:pointer;transition:opacity .3s}
 .lightbtn .lb-row{display:contents}
@@ -1045,6 +1054,11 @@ details p{padding-bottom:22px}
       <figure class="refpic roompic" id="roompic" data-reveal>
         <canvas id="roomcv" width="2576" height="1190" role="img" aria-label="Dnevna soba z motoriziranimi žaluzijami, krmiljenimi prek KNX – žaluzije se počasi dvigujejo in spuščajo"></canvas>
         <button type="button" class="lightbtn wide" id="roombtn" aria-pressed="true" aria-label="Senčila GOR/DOL"><span class="lb-l">SENČILA</span><span class="lb-row"><span class="lb-dot"></span><b class="lb-s">DOL</b></span></button>
+      </figure>
+      <figure class="refpic roompic lampfig" id="lamppic" data-reveal>
+        <img src="img/lamp-off.webp?v=1" alt="Dnevna soba s ugasnjenima viseči svetilkama" loading="lazy" width="2576" height="1190">
+        <img class="lit" src="img/lamp-on.webp?v=1" alt="Dnevna soba s prižganima viseči svetilkama – KNX zatemnjevanje od 0 do 100 %" loading="lazy" width="2576" height="1190">
+        <div class="lampdim"><span class="lb-l">LUČ</span><input type="range" id="lampr" min="0" max="100" step="1" value="100" aria-label="Svetilnost lučk 0 do 100 odstotkov"><output id="lampo" for="lampr">100%</output></div>
       </figure>
       <figure class="refpic roompic bathpic" id="bathpic" data-reveal>
         <img src="img/bath-off.webp?v=2" alt="Kopalnica z ugasnjeno ambientalno osvetlitvijo" loading="lazy" width="2576" height="1190">
@@ -2089,6 +2103,12 @@ details p{padding-bottom:22px}
     if(got<2) return;
     if(still){ cur=tgt; draw(cur); } else raf=requestAnimationFrame(step);
   });
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('lamppic'),r=document.getElementById('lampr'),o=document.getElementById('lampo'); if(!f||!r) return;
+  function u(){var v=+r.value;f.style.setProperty('--lv',v/100);r.style.setProperty('--p',v+'%');o.textContent=v+'%';}
+  r.addEventListener('input',u);u();
 })();
 </script>
 <script>
