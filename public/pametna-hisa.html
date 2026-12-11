@@ -20,7 +20,7 @@ header:not(.over) #season[aria-pressed="true"]{background:var(--ink)!important;c
 :root[data-season="winter"] #snow{opacity:1}
 
 /* ura in vreme */
-.hw{position:absolute;z-index:3;right:clamp(14px,4vw,72px);top:clamp(84px,10.5vh,118px);display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(150px,14vw,190px);pointer-events:none;color:#fff;text-shadow:0 1px 8px rgba(5,15,51,.55)}
+.hw{position:absolute;z-index:3;right:clamp(14px,4vw,72px);top:clamp(84px,10.5vh,118px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:clamp(150px,14vw,190px);pointer-events:none;color:#fff;text-shadow:0 1px 8px rgba(5,15,51,.55)}
 .hw-clock{width:clamp(96px,10vw,132px);aspect-ratio:1;border-radius:50%;background:rgba(8,24,70,.34);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px -12px rgba(5,15,51,.55)}
 .hw-clock svg{width:100%;height:100%;display:block}
 .hw .cf{fill:none}.hw .tk{stroke:rgba(255,255,255,.55);stroke-width:1.2;stroke-linecap:round}.hw .tk.mj{stroke:#fff;stroke-width:2.4}
@@ -794,7 +794,7 @@ details p{padding-bottom:22px}
 @media (prefers-reduced-motion:reduce){.bathpic .lit{animation:none}}
 .lightbtn{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 7px;border:0;border-radius:0;background:none;text-shadow:0 1px 6px rgba(0,0,0,.85);color:#fff;font:600 7px/1 inherit;letter-spacing:.05em;cursor:pointer;transition:opacity .3s}
 .lightbtn .lb-row{display:flex;align-items:center;gap:4px}
-.lightbtn .lb-s{min-width:13px;text-align:left;font-weight:700}
+.lightbtn .lb-s{width:16px;text-align:left;font-weight:700}
 .lightbtn:hover{opacity:.85}
 .lightbtn .lb-dot{position:relative;width:17px;height:9px;border-radius:999px;background:#ffc94d;box-shadow:0 0 8px 1px rgba(255,201,77,.6);transition:background .6s,box-shadow .6s}
 .lightbtn .lb-dot::after{content:"";position:absolute;top:1.5px;left:9px;width:6px;height:6px;border-radius:50%;background:#fff;transition:left .4s}
