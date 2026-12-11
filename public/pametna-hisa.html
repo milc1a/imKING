@@ -2049,7 +2049,7 @@ details p{padding-bottom:22px}
   }
   function tick(now){ if(!vis) return; if(!t0) t0=now; draw(pos(now-t0)); raf=requestAnimationFrame(tick); }
   function ready(){ if(++got<2) return; draw(1); if(!still && vis){ t0=0; raf=requestAnimationFrame(tick); } }
-  A.onload=B.onload=ready; A.src='img/room-down.webp?v=5'; B.src='img/room-up.webp?v=8';
+  A.onload=B.onload=ready; A.src='img/room-down.webp?v=4'; B.src='img/room-up.webp?v=7';
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(x){ vis=x.isIntersecting; cancelAnimationFrame(raf); if(vis&&got>=2&&!still){ t0=0; raf=requestAnimationFrame(tick); } }); },{threshold:.1}).observe(fg);
   } else vis=true;
