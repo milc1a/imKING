@@ -792,6 +792,13 @@ details p{padding-bottom:22px}
 .bathpic.on .lit{animation-play-state:running}
 @keyframes bathLights{0%,14%{opacity:1;animation-timing-function:ease-in-out}43%,57%{opacity:0;animation-timing-function:ease-in-out}86%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.bathpic .lit{animation:none}}
+.lightbtn{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(10,14,24,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 12px/1 inherit;letter-spacing:.08em;cursor:pointer;transition:background .4s,border-color .4s}
+.lightbtn:hover{background:rgba(10,14,24,.75);border-color:rgba(255,255,255,.5)}
+.lightbtn .lb-dot{width:10px;height:10px;border-radius:50%;background:#ffc94d;box-shadow:0 0 10px 2px rgba(255,201,77,.8);transition:background .6s,box-shadow .6s}
+.lightbtn[aria-pressed="false"] .lb-dot{background:#6b7280;box-shadow:none}
+.refpic.manual .lit{animation:none;transition:opacity 2.4s ease-in-out}
+.refpic.manual.m-on .lit{opacity:1}
+.refpic.manual.m-off .lit{opacity:0}
 </style>
 
 <header id="top">
@@ -1026,7 +1033,7 @@ details p{padding-bottom:22px}
       <figure class="refpic" id="refpic" data-reveal>
         <img src="img/ref-off.webp" alt="Stanovanjska hiša Črešnjevci ponoči z ugasnjeno notranjo razsvetljavo" loading="lazy" width="2576" height="1190">
         <img class="lit" src="img/ref-lit.webp" alt="Stanovanjska hiša Črešnjevci ponoči s prižgano notranjo razsvetljavo – KNX krmiljenje luči" loading="lazy" width="2576" height="1190">
-        
+        <button type="button" class="lightbtn" id="refbtn" aria-pressed="true" aria-label="Luč ON/OFF"><span class="lb-dot"></span><span class="lb-t">LUČ <b>ON</b></span></button>
         <figcaption>Reference</figcaption>
       </figure>
       <figure class="refpic roompic" id="roompic" data-reveal>
@@ -2067,6 +2074,19 @@ details p{padding-bottom:22px}
 <script>
 (function(){var f=document.getElementById('bathpic'); if(!f) return;
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ f.classList.toggle('on',x.isIntersecting); }); },{threshold:.15}).observe(f); } else f.classList.add('on');
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('refpic'),b=document.getElementById('refbtn'),l=f&&f.querySelector('.lit'); if(!b||!l) return;
+  function label(on){b.setAttribute('aria-pressed',on?'true':'false'); b.querySelector('.lb-t').innerHTML='LUČ <b>'+(on?'ON':'OFF')+'</b>';}
+  b.addEventListener('click',function(){
+    var on;
+    if(!f.classList.contains('manual')){ on=parseFloat(getComputedStyle(l).opacity)<.5; l.style.opacity=getComputedStyle(l).opacity; f.classList.add('manual'); void l.offsetWidth; l.style.opacity=''; }
+    else on=f.classList.contains('m-off');
+    f.classList.toggle('m-on',on); f.classList.toggle('m-off',!on); label(on);
+  });
+  /* oznaka sledi samodejni animaciji, dokler gumba ne pritisnete */
+  setInterval(function(){ if(!f.classList.contains('manual')) label(parseFloat(getComputedStyle(l).opacity)>=.5); },400);
 })();
 </script>
 </body></html>
