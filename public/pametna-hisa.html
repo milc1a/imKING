@@ -785,6 +785,8 @@ details p{padding-bottom:22px}
 @keyframes refLights{0%,18%{opacity:1}50%,68%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.refpic .lit{animation:none}}
 .refcap{max-width:1100px;margin:14px auto 0;text-align:left;font-size:13px;line-height:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.roompic{margin-top:var(--space-6,24px)}
+.roompic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
 
 <header id="top">
@@ -1021,6 +1023,9 @@ details p{padding-bottom:22px}
         <img class="lit" src="img/ref-lit.webp" alt="Stanovanjska hiša Črešnjevci ponoči s prižgano notranjo razsvetljavo – KNX krmiljenje luči" loading="lazy" width="2576" height="1190">
         
         <figcaption>Reference</figcaption>
+      </figure>
+      <figure class="refpic roompic" id="roompic" data-reveal>
+        <canvas id="roomcv" width="2576" height="1190" role="img" aria-label="Dnevna soba z motoriziranimi žaluzijami, krmiljenimi prek KNX – žaluzije se počasi dvigujejo in spuščajo"></canvas>
       </figure>
     </div>
   </section>
@@ -2005,6 +2010,49 @@ details p{padding-bottom:22px}
 <script>
 (function(){var f=document.getElementById('refpic'); if(!f) return;
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ f.classList.toggle('on',x.isIntersecting); }); },{threshold:.25}).observe(f); } else f.classList.add('on');
+})();
+</script>
+<script>
+/* dnevna soba: počasno dvigovanje/spuščanje žaluzij (sprednja okna) */
+(function(){
+  var fg=document.getElementById('roompic'), cv=document.getElementById('roomcv'); if(!cv) return;
+  var cx=cv.getContext('2d'), A=new Image(), B=new Image(), got=0, vis=false, raf=0, t0=0;
+  /* [xL,xR, yTopL,yTopR, yBotL,yBotR, vpX,vpY, xRef]  – vpX=0: ravna okna */
+  var W=[
+    [366,521,276,276,858,858,0,0,0],
+    [566,832,284,284,853,853,0,0,0],
+    [1850,2096,272,272,866,866,0,0,0],
+    [2146,2296,266,266,846,846,0,0,0]
+  ];
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function ye(w,x,u){ return w[6]?w[7]+(u-w[7])*(w[6]-x)/(w[6]-w[8]):u; }
+  function draw(p){
+    cx.drawImage(B,0,0);
+    W.forEach(function(w){
+      var xr=w[8]||w[0], yt=w[2]+(w[3]-w[2])*((xr-w[0])/(w[1]-w[0]));
+      var yb=w[4]+(w[5]-w[4])*((xr-w[0])/(w[1]-w[0]));
+      var u=yt+(yb-yt)*(0.05+0.95*p);
+      var eL=ye(w,w[0],u), eR=ye(w,w[1],u);
+      cx.save(); cx.beginPath();
+      cx.moveTo(w[0],w[2]); cx.lineTo(w[1],w[3]); cx.lineTo(w[1],eR); cx.lineTo(w[0],eL); cx.closePath(); cx.clip();
+      cx.drawImage(A,0,0); cx.restore();
+      if(p<.985){ cx.strokeStyle='rgba(38,40,46,.85)'; cx.lineWidth=4; cx.beginPath(); cx.moveTo(w[0],eL); cx.lineTo(w[1],eR); cx.stroke(); }
+    });
+  }
+  /* 36 s: 4 s spuščene, 14 s dviganje, 4 s dvignjene, 14 s spuščanje */
+  function pos(t){
+    t=t%36000;
+    if(t<4000) return 1;
+    if(t<18000) return .5+.5*Math.cos(Math.PI*(t-4000)/14000);
+    if(t<22000) return 0;
+    return .5-.5*Math.cos(Math.PI*(t-22000)/14000);
+  }
+  function tick(now){ if(!vis) return; if(!t0) t0=now; draw(pos(now-t0)); raf=requestAnimationFrame(tick); }
+  function ready(){ if(++got<2) return; draw(1); if(!still && vis){ t0=0; raf=requestAnimationFrame(tick); } }
+  A.onload=B.onload=ready; A.src='img/room-down.webp?v=4'; B.src='img/room-up.webp?v=5';
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(x){ vis=x.isIntersecting; cancelAnimationFrame(raf); if(vis&&got>=2&&!still){ t0=0; raf=requestAnimationFrame(tick); } }); },{threshold:.1}).observe(fg);
+  } else vis=true;
 })();
 </script>
 </body></html>
