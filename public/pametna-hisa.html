@@ -2023,8 +2023,8 @@ details p{padding-bottom:22px}
     [566,832,284,284,853,853,0,0,0],
     [1850,2096,272,272,866,866,0,0,0],
     [2146,2296,266,266,846,846,0,0,0],
-    [48,292,200,262,930,905,1445.3,623.2,170],
-    [2368,2576,195,170,880,905,1150.5,616.8,2472]
+    [40,298,178,256,936,910,1285,616,169],
+    [2364,2576,195,170,880,905,1285,616,2470]
   ];
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   function ye(w,x,u){ return w[6]?w[7]+(u-w[7])*(w[6]-x)/(w[6]-w[8]):u; }
@@ -2051,7 +2051,7 @@ details p{padding-bottom:22px}
   }
   function tick(now){ if(!vis) return; if(!t0) t0=now; draw(pos(now-t0)); raf=requestAnimationFrame(tick); }
   function ready(){ if(++got<2) return; draw(1); if(!still && vis){ t0=0; raf=requestAnimationFrame(tick); } }
-  A.onload=B.onload=ready; A.src='img/room-down.webp'; B.src='img/room-up.webp?v=3';
+  A.onload=B.onload=ready; A.src='img/room-down.webp'; B.src='img/room-up.webp?v=4';
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(x){ vis=x.isIntersecting; cancelAnimationFrame(raf); if(vis&&got>=2&&!still){ t0=0; raf=requestAnimationFrame(tick); } }); },{threshold:.1}).observe(fg);
   } else vis=true;
