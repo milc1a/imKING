@@ -801,6 +801,10 @@ details p{padding-bottom:22px}
 .lightbtn[aria-pressed="false"] .lb-dot::after{top:9.5px}
 #roombtn[aria-pressed="true"] .lb-dot::after{top:9.5px}
 #roombtn[aria-pressed="false"] .lb-dot::after{top:1.5px}
+.hallrow{max-width:1100px;margin:var(--space-6,24px) auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.refpic.hallpic{margin:0;max-width:none;aspect-ratio:1190/2576}
+@media (max-width:700px){.hallrow{grid-template-columns:1fr}.refpic.hallpic{max-width:420px;margin:0 auto}}
+.hallpic .lightbtn{background:radial-gradient(ellipse at 40% 50%,rgba(0,0,0,.42),rgba(0,0,0,0) 72%);padding:12px 22px 12px 14px}
 </style>
 
 <header id="top">
@@ -1047,6 +1051,13 @@ details p{padding-bottom:22px}
         <img class="lit" src="img/bath-on.webp?v=2" alt="Kopalnica s prižgano ambientalno osvetlitvijo – KNX krmiljenje svetlobnih scen" loading="lazy" width="2576" height="1190">
         <button type="button" class="lightbtn" id="bathbtn" aria-pressed="true" aria-label="Ambientalna osvetlitev ON/OFF"><span class="lb-l">AMB. OSVETLITEV</span><span class="lb-row"><span class="lb-dot"></span><b class="lb-s">ON</b></span></button>
       </figure>
+      <div class="hallrow">
+      <figure class="refpic hallpic" id="hallpic" data-reveal>
+        <img src="img/hall-off.webp?v=1" alt="Hodnik z ugasnjeno ambientalno osvetlitvijo" loading="lazy" width="1190" height="2576">
+        <img class="lit" src="img/hall-on.webp?v=1" alt="Hodnik s prižgano ambientalno osvetlitvijo – LED osvetlitev ob stropu in tleh ter stenske svetilke" loading="lazy" width="1190" height="2576">
+        <button type="button" class="lightbtn" id="hallbtn" aria-pressed="true" aria-label="Ambientalna osvetlitev ON/OFF"><span class="lb-l">AMB. OSVETLITEV</span><span class="lb-row"><span class="lb-dot"></span><b class="lb-s">ON</b></span></button>
+      </figure>
+      </div>
     </div>
   </section>
 
@@ -2087,6 +2098,16 @@ details p{padding-bottom:22px}
 </script>
 <script>
 (function(){var f=document.getElementById('refpic'),b=document.getElementById('refbtn'); if(!f||!b) return;
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.querySelector('.lb-s').textContent=on?'ON':'OFF';
+    f.classList.toggle('m-off',!on);
+  });
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('hallpic'),b=document.getElementById('hallbtn'); if(!f||!b) return;
   b.addEventListener('click',function(){
     var on=b.getAttribute('aria-pressed')!=='true';
     b.setAttribute('aria-pressed',on?'true':'false');
