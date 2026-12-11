@@ -779,8 +779,8 @@ details p{padding-bottom:22px}
 
 .refpic{position:relative;margin:var(--space-12,64px) auto 0;max-width:1100px;border-radius:18px;overflow:hidden;background:#05070f;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);aspect-ratio:2576/1190}
 .refpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.refpic .lit{animation:refLights 16s ease-in-out infinite;animation-play-state:paused}
-.refpic.on .lit{animation-play-state:running}
+.refpic .lit{opacity:1;transition:opacity 2.4s ease-in-out}
+.refpic.m-off .lit{opacity:0}
 .refpic figcaption{position:absolute;left:18px;top:14px;text-transform:uppercase;letter-spacing:.14em;font-weight:500;z-index:2;font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 @keyframes refLights{0%,18%{opacity:1}50%,68%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.refpic .lit{animation:none}}
@@ -794,11 +794,10 @@ details p{padding-bottom:22px}
 @media (prefers-reduced-motion:reduce){.bathpic .lit{animation:none}}
 .lightbtn{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(10,14,24,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 12px/1 inherit;letter-spacing:.08em;cursor:pointer;transition:background .4s,border-color .4s}
 .lightbtn:hover{background:rgba(10,14,24,.75);border-color:rgba(255,255,255,.5)}
-.lightbtn .lb-dot{width:10px;height:10px;border-radius:50%;background:#ffc94d;box-shadow:0 0 10px 2px rgba(255,201,77,.8);transition:background .6s,box-shadow .6s}
-.lightbtn[aria-pressed="false"] .lb-dot{background:#6b7280;box-shadow:none}
-.refpic.manual .lit{animation:none;transition:opacity 2.4s ease-in-out}
-.refpic.manual.m-on .lit{opacity:1}
-.refpic.manual.m-off .lit{opacity:0}
+.lightbtn .lb-dot{position:relative;width:34px;height:18px;border-radius:999px;background:#ffc94d;box-shadow:0 0 12px 1px rgba(255,201,77,.6);transition:background .6s,box-shadow .6s}
+.lightbtn .lb-dot::after{content:"";position:absolute;top:2px;left:18px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .4s}
+.lightbtn[aria-pressed="false"] .lb-dot{background:#4b5563;box-shadow:none}
+.lightbtn[aria-pressed="false"] .lb-dot::after{left:2px}
 </style>
 
 <header id="top">
@@ -2077,16 +2076,13 @@ details p{padding-bottom:22px}
 })();
 </script>
 <script>
-(function(){var f=document.getElementById('refpic'),b=document.getElementById('refbtn'),l=f&&f.querySelector('.lit'); if(!b||!l) return;
-  function label(on){b.setAttribute('aria-pressed',on?'true':'false'); b.querySelector('.lb-t').innerHTML='LUČ <b>'+(on?'ON':'OFF')+'</b>';}
+(function(){var f=document.getElementById('refpic'),b=document.getElementById('refbtn'); if(!f||!b) return;
   b.addEventListener('click',function(){
-    var on;
-    if(!f.classList.contains('manual')){ on=parseFloat(getComputedStyle(l).opacity)<.5; l.style.opacity=getComputedStyle(l).opacity; f.classList.add('manual'); void l.offsetWidth; l.style.opacity=''; }
-    else on=f.classList.contains('m-off');
-    f.classList.toggle('m-on',on); f.classList.toggle('m-off',!on); label(on);
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.querySelector('.lb-t').innerHTML='LUČ <b>'+(on?'ON':'OFF')+'</b>';
+    f.classList.toggle('m-off',!on);
   });
-  /* oznaka sledi samodejni animaciji, dokler gumba ne pritisnete */
-  setInterval(function(){ if(!f.classList.contains('manual')) label(parseFloat(getComputedStyle(l).opacity)>=.5); },400);
 })();
 </script>
 </body></html>
