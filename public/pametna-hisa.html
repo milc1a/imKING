@@ -776,6 +776,14 @@ details p{padding-bottom:22px}
   header .right{gap:clamp(4px,1.4vw,12px)} #season{margin-right:-3px}
   header .toggle svg{width:clamp(14px,4vw,18px);height:clamp(14px,4vw,18px)}
 }
+
+.refpic{position:relative;margin:var(--space-12,64px) auto 0;max-width:1100px;border-radius:18px;overflow:hidden;background:#05070f;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);aspect-ratio:2576/1190}
+.refpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.refpic .lit{animation:refLights 16s ease-in-out infinite;animation-play-state:paused}
+.refpic.on .lit{animation-play-state:running}
+.refpic figcaption{position:absolute;left:16px;bottom:12px;z-index:2;font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+@keyframes refLights{0%,18%{opacity:1}50%,68%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.refpic .lit{animation:none}}
 </style>
 
 <header id="top">
@@ -1004,6 +1012,14 @@ details p{padding-bottom:22px}
           </ul>
         </div>
       </div>
+    </div>
+  
+    <div class="wrap">
+      <figure class="refpic" id="refpic" data-reveal>
+        <img src="img/ref-off.webp" alt="Stanovanjska hiša Črešnjevci ponoči z ugasnjeno notranjo razsvetljavo" loading="lazy" width="2576" height="1190">
+        <img class="lit" src="img/ref-lit.webp" alt="Stanovanjska hiša Črešnjevci ponoči s prižgano notranjo razsvetljavo – KNX krmiljenje luči" loading="lazy" width="2576" height="1190">
+        <figcaption>Črešnjevci – notranja razsvetljava, krmiljena prek KNX</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1982,6 +1998,11 @@ details p{padding-bottom:22px}
     try{ history.replaceState(null,'',location.pathname+location.search); }catch(x){}
     window.scrollTo({top:0,behavior:'smooth'});
   });
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('refpic'); if(!f) return;
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ f.classList.toggle('on',x.isIntersecting); }); },{threshold:.25}).observe(f); } else f.classList.add('on');
 })();
 </script>
 </body></html>
