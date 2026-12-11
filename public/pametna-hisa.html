@@ -784,15 +784,6 @@ details p{padding-bottom:22px}
 .refpic figcaption{position:absolute;left:16px;bottom:12px;z-index:2;font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 @keyframes refLights{0%,18%{opacity:1}50%,68%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.refpic .lit{animation:none}}
-
-#reference{position:relative;overflow:hidden;isolation:isolate;--ink:#f2f2f2;--muted:#b9bfcc;--line:rgba(255,255,255,.2);--bg:#0a0e1a;--primary:#85abf5;--primary-strong:#aac4f8;color:var(--ink)}
-#reference>.wrap{position:relative;z-index:2}
-#reference .refpic{position:absolute;inset:0;z-index:0;margin:0;max-width:none;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#05070f}
-#reference .refpic img{object-position:50% 62%}
-#reference .refpic::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,5,12,.35) 0%,rgba(3,5,12,.62) 55%,rgba(3,5,12,.78) 100%),linear-gradient(180deg,rgba(3,5,12,.6) 0%,rgba(3,5,12,.35) 45%,rgba(3,5,12,.62) 100%)}
-#reference .wrap p,#reference .wrap strong,#reference .wrap span,#reference .wrap dd,#reference .wrap dt,#reference .wrap h2,#reference .wrap h3{text-shadow:0 1px 10px rgba(0,0,0,.65)}
-#reference .label{color:var(--muted)}
-@media (max-width:700px){#reference .refpic img{object-position:46% 40%}}
 </style>
 
 <header id="top">
@@ -994,11 +985,6 @@ details p{padding-bottom:22px}
   </section>
 
   <section id="reference">
-    <figure class="refpic" id="refpic">
-        <img src="img/ref-off.webp" alt="" aria-hidden="true" loading="lazy" width="2576" height="1190">
-        <img class="lit" src="img/ref-lit.webp" alt="Stanovanjska hiša Črešnjevci ponoči s prižgano notranjo razsvetljavo – KNX krmiljenje luči" loading="lazy" width="2576" height="1190">
-        
-      </figure>
     <div class="wrap split">
       <div data-reveal>
         <span class="label">Reference</span>
@@ -1028,6 +1014,13 @@ details p{padding-bottom:22px}
       </div>
     </div>
   
+    <div class="wrap">
+      <figure class="refpic" id="refpic" data-reveal>
+        <img src="img/ref-off.webp" alt="Stanovanjska hiša Črešnjevci ponoči z ugasnjeno notranjo razsvetljavo" loading="lazy" width="2576" height="1190">
+        <img class="lit" src="img/ref-lit.webp" alt="Stanovanjska hiša Črešnjevci ponoči s prižgano notranjo razsvetljavo – KNX krmiljenje luči" loading="lazy" width="2576" height="1190">
+        
+      </figure>
+    </div>
   </section>
 
   <section id="vprasanja">
@@ -2009,7 +2002,7 @@ details p{padding-bottom:22px}
 </script>
 <script>
 (function(){var f=document.getElementById('refpic'); if(!f) return;
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ f.classList.toggle('on',x.isIntersecting); }); },{threshold:.05}).observe(f); } else f.classList.add('on');
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ f.classList.toggle('on',x.isIntersecting); }); },{threshold:.25}).observe(f); } else f.classList.add('on');
 })();
 </script>
 </body></html>
