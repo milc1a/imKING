@@ -2041,17 +2041,17 @@ details p{padding-bottom:22px}
       if(p<.985){ cx.strokeStyle='rgba(38,40,46,.85)'; cx.lineWidth=4; cx.beginPath(); cx.moveTo(w[0],eL); cx.lineTo(w[1],eR); cx.stroke(); }
     });
   }
-  /* 26 s: 3 s spuščene, 10 s dviganje, 3 s dvignjene, 10 s spuščanje */
+  /* 36 s: 4 s spuščene, 14 s dviganje, 4 s dvignjene, 14 s spuščanje */
   function pos(t){
-    t=t%26000;
-    if(t<3000) return 1;
-    if(t<13000) return .5+.5*Math.cos(Math.PI*(t-3000)/10000);
-    if(t<16000) return 0;
-    return .5-.5*Math.cos(Math.PI*(t-16000)/10000);
+    t=t%36000;
+    if(t<4000) return 1;
+    if(t<18000) return .5+.5*Math.cos(Math.PI*(t-4000)/14000);
+    if(t<22000) return 0;
+    return .5-.5*Math.cos(Math.PI*(t-22000)/14000);
   }
   function tick(now){ if(!vis) return; if(!t0) t0=now; draw(pos(now-t0)); raf=requestAnimationFrame(tick); }
   function ready(){ if(++got<2) return; draw(1); if(!still && vis){ t0=0; raf=requestAnimationFrame(tick); } }
-  A.onload=B.onload=ready; A.src='img/room-down.webp'; B.src='img/room-up.webp?v=4';
+  A.onload=B.onload=ready; A.src='img/room-down.webp?v=2'; B.src='img/room-up.webp?v=4';
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(x){ vis=x.isIntersecting; cancelAnimationFrame(raf); if(vis&&got>=2&&!still){ t0=0; raf=requestAnimationFrame(tick); } }); },{threshold:.1}).observe(fg);
   } else vis=true;
