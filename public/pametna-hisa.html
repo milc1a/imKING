@@ -792,9 +792,10 @@ details p{padding-bottom:22px}
 .bathpic.on .lit{animation-play-state:running}
 @keyframes bathLights{0%,14%{opacity:1;animation-timing-function:ease-in-out}43%,57%{opacity:0;animation-timing-function:ease-in-out}86%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.bathpic .lit{animation:none}}
-.lightbtn{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 7px;border:0;border-radius:0;background:none;text-shadow:0 1px 6px rgba(0,0,0,.85);color:#fff;font:600 7px/1 inherit;letter-spacing:.05em;cursor:pointer;transition:opacity .3s}
+.lightbtn{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 7px;border:0;border-radius:0;background:none;text-shadow:0 0 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.55);color:#fff;font:600 7px/1 inherit;letter-spacing:.05em;cursor:pointer;transition:opacity .3s}
 .lightbtn .lb-row{display:flex;align-items:center;gap:4px}
 .lightbtn .lb-s{width:16px;text-align:left;font-weight:700}
+.lightbtn.wide .lb-s{width:18px}
 .lightbtn:hover{opacity:.85}
 .lightbtn .lb-dot{position:relative;width:17px;height:9px;border-radius:999px;background:#ffc94d;box-shadow:0 0 8px 1px rgba(255,201,77,.6);transition:background .6s,box-shadow .6s}
 .lightbtn .lb-dot::after{content:"";position:absolute;top:1.5px;left:9px;width:6px;height:6px;border-radius:50%;background:#fff;transition:left .4s}
@@ -1039,6 +1040,7 @@ details p{padding-bottom:22px}
       </figure>
       <figure class="refpic roompic" id="roompic" data-reveal>
         <canvas id="roomcv" width="2576" height="1190" role="img" aria-label="Dnevna soba z motoriziranimi žaluzijami, krmiljenimi prek KNX – žaluzije se počasi dvigujejo in spuščajo"></canvas>
+        <button type="button" class="lightbtn wide" id="roombtn" aria-pressed="true" aria-label="Senčila GOR/DOL"><span class="lb-l">SENČILA</span><span class="lb-row"><span class="lb-dot"></span><b class="lb-s">DOL</b></span></button>
       </figure>
       <figure class="refpic roompic bathpic" id="bathpic" data-reveal>
         <img src="img/bath-off.webp" alt="Kopalnica z ugasnjeno ambientalno osvetlitvijo" loading="lazy" width="2576" height="1190">
@@ -2056,20 +2058,20 @@ details p{padding-bottom:22px}
       if(p<.985){ cx.strokeStyle='rgba(38,40,46,.85)'; cx.lineWidth=4; cx.beginPath(); cx.moveTo(w[0],eL); cx.lineTo(w[1],eR); cx.stroke(); }
     });
   }
-  /* 36 s: 4 s spuščene, 14 s dviganje, 4 s dvignjene, 14 s spuščanje */
-  function pos(t){
-    t=t%36000;
-    if(t<4000) return 1;
-    if(t<18000) return .5+.5*Math.cos(Math.PI*(t-4000)/14000);
-    if(t<22000) return 0;
-    return .5-.5*Math.cos(Math.PI*(t-22000)/14000);
-  }
-  function tick(now){ if(!vis) return; if(!t0) t0=now; draw(pos(now-t0)); raf=requestAnimationFrame(tick); }
-  function ready(){ if(++got<2) return; draw(1); if(!still && vis){ t0=0; raf=requestAnimationFrame(tick); } }
+  /* stikalo SENČILA GOR/DOL: privzeto DOL (p=1), prehod 14 s */
+  var cur=1, from=1, tgt=1, ts=0, btn=document.getElementById('roombtn');
+  function step(now){ if(!ts) ts=now; var u=Math.min(1,(now-ts)/14000), e=.5-.5*Math.cos(Math.PI*u);
+    cur=from+(tgt-from)*e; draw(cur); if(u<1) raf=requestAnimationFrame(step); }
+  function ready(){ if(++got<2) return; draw(cur); }
   A.onload=B.onload=ready; A.src='img/room-down.webp?v=4'; B.src='img/room-up.webp?v=7';
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(x){ vis=x.isIntersecting; cancelAnimationFrame(raf); if(vis&&got>=2&&!still){ t0=0; raf=requestAnimationFrame(tick); } }); },{threshold:.1}).observe(fg);
-  } else vis=true;
+  if(btn) btn.addEventListener('click',function(){
+    var down=btn.getAttribute('aria-pressed')!=='true';
+    btn.setAttribute('aria-pressed',down?'true':'false');
+    btn.querySelector('.lb-s').textContent=down?'DOL':'GOR';
+    cancelAnimationFrame(raf); from=cur; tgt=down?1:0; ts=0;
+    if(got<2) return;
+    if(still){ cur=tgt; draw(cur); } else raf=requestAnimationFrame(step);
+  });
 })();
 </script>
 <script>
