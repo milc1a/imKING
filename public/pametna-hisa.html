@@ -787,6 +787,11 @@ details p{padding-bottom:22px}
 .refcap{max-width:1100px;margin:14px auto 0;text-align:left;font-size:13px;line-height:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .roompic{margin-top:var(--space-6,24px)}
 .roompic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bathpic{aspect-ratio:2576/1190}
+.bathpic .lit{animation:bathLights 28s linear infinite;animation-play-state:paused}
+.bathpic.on .lit{animation-play-state:running}
+@keyframes bathLights{0%,14%{opacity:1;animation-timing-function:ease-in-out}43%,57%{opacity:0;animation-timing-function:ease-in-out}86%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bathpic .lit{animation:none}}
 </style>
 
 <header id="top">
@@ -1026,6 +1031,10 @@ details p{padding-bottom:22px}
       </figure>
       <figure class="refpic roompic" id="roompic" data-reveal>
         <canvas id="roomcv" width="2576" height="1190" role="img" aria-label="Dnevna soba z motoriziranimi žaluzijami, krmiljenimi prek KNX – žaluzije se počasi dvigujejo in spuščajo"></canvas>
+      </figure>
+      <figure class="refpic roompic bathpic" id="bathpic" data-reveal>
+        <img src="img/bath-off.webp" alt="Kopalnica z ugasnjeno ambientalno osvetlitvijo" loading="lazy" width="2576" height="1190">
+        <img class="lit" src="img/bath-on.webp" alt="Kopalnica s prižgano ambientalno osvetlitvijo – KNX krmiljenje svetlobnih scen" loading="lazy" width="2576" height="1190">
       </figure>
     </div>
   </section>
@@ -2053,6 +2062,11 @@ details p{padding-bottom:22px}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(x){ vis=x.isIntersecting; cancelAnimationFrame(raf); if(vis&&got>=2&&!still){ t0=0; raf=requestAnimationFrame(tick); } }); },{threshold:.1}).observe(fg);
   } else vis=true;
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('bathpic'); if(!f) return;
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ f.classList.toggle('on',x.isIntersecting); }); },{threshold:.15}).observe(f); } else f.classList.add('on');
 })();
 </script>
 </body></html>
