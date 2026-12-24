@@ -2159,4 +2159,15 @@ details p{padding-bottom:22px}
   });
 })();
 </script>
+<script>
+(function(){var h=document.querySelector('.simhint'),b=document.getElementById('lightsw'),hero=document.getElementById('domov'); if(!h||!b||!hero) return;
+  function place(){var hr=hero.getBoundingClientRect(),br=b.getBoundingClientRect(),cm=96/2.54;
+    h.style.width=br.width+'px';h.style.right='auto';h.style.top='auto';
+    h.style.left=(br.left-hr.left)+'px';
+    h.style.bottom=(hr.bottom-br.top+cm)+'px';}
+  place();window.addEventListener('resize',place);window.addEventListener('load',place);
+  if(window.ResizeObserver){new ResizeObserver(place).observe(hero);new ResizeObserver(place).observe(b);}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+})();
+</script>
 </body></html>
